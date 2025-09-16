@@ -1,0 +1,29 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+class Ctest extends CI_Controller {
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->load->library('aes256');
+    }
+
+    public function index()
+    {
+        $id             = 2020; // data yg akan di enkripsi
+        $encrypt_id     = $this->aes256->encrypt_url($id); // mengenkripsi $id
+        $decrypt_id     = $this->aes256->decrypt_url($encrypt_id); // mendekripsi $encrypt_id
+
+        //Output
+        echo "<b>Text asli: </b>" . $id;
+        echo "<br/> <br/>";
+        echo "<b>Text di Enkripsi: </b>" . $encrypt_id;
+        echo "<br/><br/>";
+        echo "<b>Text di Dekripsi:</b> " . $decrypt_id;
+        echo "<br/> <br/>";
+        echo "<b>URL di Enkripsi: </b>" . base_url() . "EnkripsiDanDekripsi/" . $encrypt_id;
+        echo "<br/> <br/>";
+        echo "<b>URL di Dekripsi: </b>" . base_url() . "EnkripsiDanDekripsi/" . $decrypt_id;
+    }
+}
